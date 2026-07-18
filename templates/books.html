@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Books</title>
+</head>
+<body>
+
+<center>
+
+<h1>📚 All Books</h1>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>ID</th>
+    <th>Title</th>
+    <th>Author</th>
+    <th>Price</th>
+    <th>Action</th>
+</tr>
+
+{% for book in books %}
+
+<tr>
+
+<td>{{ book.id }}</td>
+<td>{{ book.title }}</td>
+<td>{{ book.author }}</td>
+<td>₹{{ book.price }}</td>
+
+<td>
+
+<a href="/edit-book/{{ book.id }}">
+<button>✏️ Edit</button>
+</a>
+
+<form action="/delete-book/{{ book.id }}" method="post" style="display:inline;">
+<button type="submit">🗑 Delete</button>
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">🏠 Home</a>
+
+</center>
+
+</body>
+</html>
